@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Heartfelt Thank You — Sir Jonald</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fdfaf4;
+      --gold: #c9a84c;
+      --gold-light: #e8d08a;
+      --gold-pale: #f5ebc8;
+      --blue-soft: #dce8f5;
+      --blue-mid: #9bbdd4;
+      --blue-deep: #4a7fa5;
+      --ink: #2c2a25;
+      --ink-light: #5c5648;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── PARTICLE CANVAS ── */
+    #particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, #dce8f5 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, #f5ebc8 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, #e8d08a22 0%, transparent 60%),
+        linear-gradient(160deg, #fdfaf4 0%, #f0f5fa 100%);
+      z-index: -1;
+    }
+
+    /* decorative rings */
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--gold-light);
+      opacity: 0.35;
+      animation: ringPulse 8s ease-in-out infinite;
+    }
+    .hero-ring:nth-child(1) { width: 520px; height: 520px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 0s; }
+    .hero-ring:nth-child(2) { width: 760px; height: 760px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 1.5s; }
+    .hero-ring:nth-child(3) { width: 980px; height: 980px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 3s; }
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.15; transform: translate(-50%,-50%) scale(1); }
+      50% { opacity: 0.4; transform: translate(-50%,-50%) scale(1.04); }
+    }
+
+    .hero-tag {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+      background: rgba(220,232,245,0.7);
+      border: 1px solid var(--blue-mid);
+      padding: 6px 18px;
+      border-radius: 40px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 9vw, 110px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.6s;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-subtitle {
+      margin-top: 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(14px, 2vw, 17px);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--ink-light);
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.9s;
+    }
+
+    .hero-divider {
+      margin: 36px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.2s;
+    }
+    .hero-divider span { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .hero-divider span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero-divider i { font-size: 18px; color: var(--gold); font-style: normal; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.8s;
+    }
+    .scroll-hint span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+    }
+    .scroll-arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--blue-mid), transparent);
+      animation: scrollDrop 2s ease-in-out infinite;
+    }
+    @keyframes scrollDrop {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ── LETTER SECTION ── */
+    .letter-section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+      margin-bottom: 48px;
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: translateY(20px);
+    }
+    .section-label.visible { opacity: 1; transform: translateY(0); }
+
+    .letter-card {
+      position: relative;
+      max-width: 720px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 4px;
+      padding: clamp(40px, 7vw, 72px) clamp(32px, 7vw, 72px);
+      box-shadow:
+        0 4px 24px rgba(44,42,37,0.06),
+        0 1px 3px rgba(44,42,37,0.05),
+        0 40px 80px -20px rgba(74,127,165,0.08);
+      border-top: 3px solid var(--gold);
+      opacity: 0;
+      transition: opacity 1s ease 0.2s, transform 1s ease 0.2s;
+      transform: translateY(40px);
+    }
+    .letter-card.visible { opacity: 1; transform: translateY(0); }
+
+    /* gold corner ornament */
+    .letter-card::before,
+    .letter-card::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: var(--gold-light);
+      border-style: solid;
+      opacity: 0.6;
+    }
+    .letter-card::before { bottom: 20px; right: 20px; border-width: 0 1px 1px 0; }
+    .letter-card::after  { bottom: 20px; left: 20px;  border-width: 0 0 1px 1px; }
+
+    .letter-date {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--blue-mid);
+      margin-bottom: 32px;
+    }
+
+    .letter-salutation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(17px, 2.2vw, 20px);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink-light);
+    }
+
+    .letter-body p { margin-bottom: 22px; }
+    .letter-body p:last-child { margin-bottom: 0; }
+
+    .letter-body strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .letter-closing {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .closing-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin-right: 4px;
+    }
+
+    .closing-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .closing-name {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(38px, 6vw, 52px);
+      color: var(--ink);
+      line-height: 1;
+      margin-top: 4px;
+    }
+
+    /* ── JOKE SECTION ── */
+    .joke-section {
+      position: relative;
+      z-index: 1;
+      padding: 20px 24px 80px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .joke-card {
+      max-width: 620px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-soft) 0%, var(--gold-pale) 100%);
+      border-radius: 4px;
+      padding: 36px 40px;
+      text-align: center;
+      border: 1px solid rgba(201,168,76,0.25);
+      opacity: 0;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      transform: translateY(30px);
+      box-shadow: 0 8px 32px rgba(74,127,165,0.1);
+    }
+    .joke-card.visible { opacity: 1; transform: translateY(0); }
+
+    .joke-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .joke-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(17px, 2.5vw, 21px);
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+  
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 40px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      background: linear-gradient(180deg, transparent, rgba(220,232,245,0.3));
+    }
+
+    .footer-heart {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 10px;
+      animation: heartBeat 2.5s ease-in-out infinite;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.2); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      56% { transform: scale(1); }
+    }
+
+
+    .footer-text strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ── UTILITIES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      .letter-card { padding: 36px 28px; }
+      .joke-card { padding: 28px 24px; }
+      .hero-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+  </div>
+
+  <div class="hero-tag">For Sir Jonald &nbsp;·&nbsp; With Gratitude</div>
+
+  <h1 class="hero-title">
+    A Heartfelt
+    <em>Thank You</em>
+  </h1>
+
+  <p class="hero-subtitle">A special message, written from the heart</p>
+
+  <div class="hero-divider">
+    <span></span>
+    <i>✦</i>
+    <span></span>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Read</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══ LETTER ═══ -->
+<section class="letter-section">
+  <p class="section-label reveal">— The Letter —</p>
+
+  <div class="letter-card reveal">
+
+    <p class="letter-date">March 2026</p>
+
+    <p class="letter-salutation">Dear Sir Jonald,</p>
+
+    <div class="letter-body">
+      <p>
+        There are teachers who simply <strong>deliver lessons</strong> — and then there are those who quietly
+        <strong>change the direction of your life</strong>. You, Sir, belong to the rare second kind.
+      </p>
+      <p>
+        I still remember the first time your words made something click for me — not just in the subject,
+        but in the way I think, the way I approach problems, and the way I see my own potential.
+        You had a gift for turning confusion into clarity, and for making every student feel like
+        their questions were worth asking.
+      </p>
+      <p>
+        Your patience never wavered, even on the days when I was certain I would never understand.
+        You found a way to push me forward without making me feel small —
+        and that kind of <strong>quiet encouragement</strong> is something I will carry with me
+        for the rest of my life.
+      </p>
+      <p>
+        Because of you, I learned more than what was on the board. You taught me to be
+        <strong>curious, to be persistent, and to believe</strong> that hard work is never wasted.
+        The future I am building today has your guidance woven into its foundation.
+      </p>
+      <p>
+        Thank you, Sir — for your time, your wisdom, your patience, and your heart.
+        I hope you know how deeply your teaching has mattered, and how many lives —
+        including mine — are brighter because of it.
+      </p>
+    </div>
+
+    <div class="letter-closing">
+      <div class="closing-line"></div>
+      <span class="closing-text">With all my gratitude,</span>
+      <span class="closing-name">Hubert Lance Dawal</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ JOKE ═══ -->
+<section class="joke-section">
+  <div class="joke-card reveal">
+    <span class="joke-icon">💻</span>
+    <p class="joke-text">
+      "Sir, salamat po sa pagtuturo — dahil sa inyo, mas naiintindihan ko na ang coding…
+      <br/>kahit minsan parang life, may <em>bugs</em> pa rin. 🐛"
+    
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <span class="footer-heart">♡</span>
+</footer>
+
+<script>
+  /* ── PARTICLE SYSTEM ── */
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x  = rand(0, W);
+      this.y  = rand(0, H);
+      this.r  = rand(1, 3.5);
+      this.vx = rand(-0.15, 0.15);
+      this.vy = rand(-0.35, -0.08);
+      this.alpha = rand(0.12, 0.55);
+      this.color = Math.random() < 0.5
+        ? `rgba(201,168,76,${this.alpha})`
+        : `rgba(155,189,212,${this.alpha})`;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.y < -10 || this.x < -10 || this.x > W + 10) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+  }
+
+  function init() {
+    resize();
+    particles = Array.from({ length: 60 }, () => new Particle());
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', resize);
+  init();
+  loop();
+
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
